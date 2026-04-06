@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassVault – Academic Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-l:#F0D98A;
+  --navy:#0D1B2A;--navy-m:#1A2E45;--navy-l:#243B55;
+  --cream:#FAF7F0;--cream-d:#F0EBE0;
+  --tp:#0D1B2A;--tm:#5A6B7C;--tl:#9AAABB;
+  --white:#FFF;--red:#C0392B;--red-l:#FDEEEE;
+  --green:#1A7A4A;--green-l:#F0FFF4;
+  --amber:#B07A10;--amber-l:#FFF8E8;
+  --border:#E8E2D6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--tp);min-height:100vh}
+
+.pg{display:none!important}.pg.on{display:block!important}.pg.fx{display:flex!important}
+
+/* LANDING */
+#pg-land{background:var(--navy);min-height:100vh;flex-direction:column}
+.l-nav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;border-bottom:1px solid rgba(201,168,76,.18)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);display:flex;align-items:center;gap:.65rem;font-weight:700}
+.logo-box{width:34px;height:34px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.l-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem 3rem}
+.l-badge{display:inline-flex;align-items:center;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--gold-l);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1.1rem;border-radius:100px;margin-bottom:1.8rem}
+.l-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5rem);color:#fff;line-height:1.1;margin-bottom:1.3rem;font-weight:700}
+.l-h1 span{color:var(--gold)}
+.l-sub{font-size:1.05rem;color:rgba(255,255,255,.5);max-width:540px;line-height:1.75;margin-bottom:3rem;font-weight:300}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:860px;width:100%;margin-top:3rem}
+.feat-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.14);border-radius:12px;padding:1.4rem;text-align:left}
+.feat-icon{font-size:1.6rem;margin-bottom:.85rem}
+.feat-card h3{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.35rem}
+.feat-card p{font-size:.77rem;color:rgba(255,255,255,.38);line-height:1.55}
+
+/* BUTTONS */
+.btn-p{background:var(--gold);color:var(--navy);border:none;padding:.85rem 2.2rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22);padding:.85rem 2.2rem;border-radius:8px;font-size:.9rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{background:var(--navy);color:#fff;border:none;padding:.5rem 1.1rem;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-sm:hover{background:var(--navy-l)}
+.btn-sm.gold{background:var(--gold);color:var(--navy)}.btn-sm.gold:hover{background:var(--gold-l)}
+.btn-sm.red{background:var(--red);color:#fff}.btn-sm.red:hover{background:#A93226}
+.btn-sm.green{background:var(--green);color:#fff}
+.hero-btns{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:center}
+
+/* ROLE */
+#pg-role{background:var(--navy);min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:2rem}
+.r-cards{display:flex;gap:1.3rem;flex-wrap:wrap;justify-content:center;margin-top:2.5rem}
+.r-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:2.5rem 2.2rem;text-align:center;cursor:pointer;transition:all .22s;width:200px}
+.r-card:hover{background:rgba(201,168,76,.08);border-color:var(--gold);transform:translateY(-3px)}
+.r-icon{font-size:2.6rem;margin-bottom:1rem}
+.r-card h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.2rem;margin-bottom:.4rem}
+.r-card p{color:rgba(255,255,255,.37);font-size:.76rem;line-height:1.5}
+
+/* AUTH */
+#pg-auth{background:var(--navy);min-height:100vh;align-items:center;justify-content:center;padding:2rem;position:relative}
+.auth-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);border-radius:18px;padding:2.8rem;width:100%;max-width:430px}
+.auth-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold);text-align:center;margin-bottom:1.6rem}
+.auth-badge{text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.2rem}
+.auth-title{font-family:'Playfair Display',serif;color:#fff;font-size:1.55rem;text-align:center;margin-bottom:.4rem}
+.auth-sub{color:rgba(255,255,255,.38);text-align:center;font-size:.82rem;margin-bottom:1.8rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;color:rgba(255,255,255,.55);font-size:.75rem;font-weight:600;margin-bottom:.45rem;letter-spacing:.06em;text-transform:uppercase}
+.field input,.field select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:8px;padding:.75rem .95rem;color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field input::placeholder{color:rgba(255,255,255,.22)}
+.auth-btn{width:100%;background:var(--gold);color:var(--navy);border:none;padding:.9rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:.4rem;transition:all .2s}
+.auth-btn:hover{background:var(--gold-l)}
+.auth-hint{text-align:center;margin-top:.9rem;font-size:.75rem;color:rgba(255,255,255,.28)}
+.auth-hint span{color:var(--gold);cursor:pointer;text-decoration:underline}
+.auth-toggle{text-align:center;margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.38);cursor:pointer}
+.auth-toggle span{color:var(--gold)}
+.auth-err{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.4);color:#E74C3C;padding:.65rem 1rem;border-radius:8px;font-size:.8rem;margin-bottom:1rem;display:none}
+
+/* SHELL */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:252px;background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;border-right:1px solid rgba(201,168,76,.13);overflow-y:auto}
+.sb-head{padding:1.3rem 1.4rem .85rem;border-bottom:1px solid rgba(201,168,76,.09)}
+.sb-logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);display:flex;align-items:center;gap:.55rem}
+.sb-pill{display:inline-block;margin-top:.5rem;background:rgba(201,168,76,.11);color:var(--gold);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .75rem;border-radius:100px;border:1px solid rgba(201,168,76,.2)}
+.sb-user{padding:.9rem 1.4rem;display:flex;align-items:center;gap:.7rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0}
+.av-gold{background:linear-gradient(135deg,var(--gold),#8B6914);color:var(--navy)}
+.av-blue{background:linear-gradient(135deg,#4A90D9,#1A5FA8);color:#fff}
+.u-name{font-size:.82rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-email{font-size:.68rem;color:rgba(255,255,255,.33);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-sec{padding:.85rem .65rem;flex:1}
+.nav-lbl{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);font-weight:600;padding:.4rem .65rem;margin-bottom:.2rem}
+.nav-it{display:flex;align-items:center;gap:.7rem;padding:.65rem .65rem;border-radius:7px;cursor:pointer;transition:all .14s;color:rgba(255,255,255,.45);font-size:.84rem;font-weight:500;margin-bottom:2px}
+.nav-it:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-it.act{background:rgba(201,168,76,.12);color:var(--gold)}
+.nav-icon{font-size:.95rem;opacity:.8;width:19px;text-align:center}
+.badge{background:#C0392B;color:#fff;font-size:.62rem;font-weight:700;padding:.14rem .42rem;border-radius:100px;margin-left:auto;min-width:18px;text-align:center}
+.badge.amber{background:#C07A10}
+.sb-foot{padding:.9rem 1.4rem;border-top:1px solid rgba(255,255,255,.05)}
+.logout-btn{width:100%;background:transparent;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.37);padding:.55rem;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;transition:all .2s}
+.logout-btn:hover{border-color:#C0392B;color:#E74C3C}
+
+/* MAIN */
+.main{margin-left:252px;flex:1;background:var(--cream);min-height:100vh}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.tb-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);font-weight:600}
+.tb-right{display:flex;align-items:center;gap:.7rem}
+.search-box{background:var(--cream);border:1px solid #D8D2C4;border-radius:8px;padding:.45rem .9rem;display:flex;align-items:center;gap:.45rem;min-width:200px}
+.search-box input{background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--tp);width:100%}
+.content{padding:1.8rem}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;margin-bottom:1.8rem}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:11px;padding:1.3rem;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.stat-card.amber::before{background:#C07A10}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--navy)}
+.stat-lbl{font-size:.75rem;color:var(--tm);margin-top:.2rem}
+.stat-ico{position:absolute;top:1.1rem;right:1.1rem;font-size:1.4rem;opacity:.12}
+
+/* CLASSROOM GRID */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.5rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy)}
+.cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem;margin-bottom:1.8rem}
+.cls-card{background:var(--white);border:1px solid var(--border);border-radius:13px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.cls-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,27,42,.09);border-color:var(--gold)}
+.cls-banner{height:74px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.cls-body{padding:1.1rem}
+.cls-code{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.22rem}
+.cls-name{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--navy);margin-bottom:.22rem;line-height:1.3}
+.cls-prof{font-size:.74rem;color:var(--tm);margin-bottom:.7rem}
+.cls-meta{display:flex;gap:.4rem;flex-wrap:wrap}
+.meta-tag{background:var(--cream-d);color:var(--tm);font-size:.66rem;font-weight:500;padding:.22rem .55rem;border-radius:100px}
+.meta-tag.pending{background:var(--amber-l);color:var(--amber)}
+.cls-actions{position:absolute;top:.6rem;right:.6rem;display:flex;gap:.3rem;opacity:0;transition:opacity .15s}
+.cls-card:hover .cls-actions{opacity:1}
+.cls-act-btn{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.9);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .14s}
+.cls-act-btn:hover{background:#fff}
+.cls-act-btn.del:hover{background:var(--red-l);border-color:var(--red)}
+
+/* DETAIL HEADER */
+.det-hd{background:var(--navy);padding:1.8rem 1.8rem 1.4rem;margin:-1.8rem -1.8rem 1.6rem;position:relative;overflow:hidden}
+.det-hd::after{content:'';position:absolute;bottom:-40px;right:-40px;width:220px;height:220px;background:radial-gradient(circle,rgba(201,168,76,.18),transparent 70%)}
+.crumb{font-size:.75rem;color:rgba(255,255,255,.37);margin-bottom:.65rem;cursor:pointer;transition:color .15s}
+.crumb:hover{color:var(--gold)}
+.det-code{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.4rem}
+.det-name{font-family:'Playfair Display',serif;font-size:1.65rem;color:#fff;margin-bottom:.35rem}
+.det-prof{color:rgba(255,255,255,.45);font-size:.85rem}
+.det-actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+/* TABS */
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin-bottom:1.4rem;overflow-x:auto;gap:0}
+.tab{padding:.68rem 1.1rem;font-size:.82rem;font-weight:500;cursor:pointer;color:var(--tm);border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .14s;position:relative}
+.tab:hover{color:var(--navy)}
+.tab.act{color:var(--navy);border-bottom-color:var(--gold);font-weight:700}
+.tab-badge{position:absolute;top:6px;right:4px;background:#C0392B;color:#fff;font-size:.55rem;font-weight:700;padding:.1rem .35rem;border-radius:100px}
+
+/* MATERIALS */
+.mats-list{display:flex;flex-direction:column;gap:.65rem}
+.mat-item{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:.95rem 1.1rem;display:flex;align-items:center;gap:.9rem;transition:all .15s}
+.mat-item:hover{border-color:var(--gold);background:#FFFDF9}
+.f-ico{width:42px;height:42px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.f-pdf{background:#FDEEEE}.f-ppt{background:#FFF0E8}.f-doc{background:#EEF2FF}.f-zip{background:#FFF8E8}.f-vid{background:#F0FFF4}
+.mat-info{flex:1;min-width:0}
+.mat-name{font-size:.87rem;font-weight:600;color:var(--navy);margin-bottom:.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat-meta{font-size:.72rem;color:var(--tl);display:flex;gap:.9rem;flex-wrap:wrap}
+.mat-desc{font-size:.72rem;color:var(--tl);margin-top:.15rem}
+.mat-acts{display:flex;gap:.4rem;flex-shrink:0}
+.ico-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .14s;color:var(--tm);text-decoration:none}
+.ico-btn:hover{background:var(--cream);border-color:var(--gold);color:var(--navy)}
+.ico-btn.danger:hover{background:var(--red-l);border-color:var(--red);color:var(--red)}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed #CCC6B4;border-radius:13px;padding:2.8rem 2rem;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:1.3rem;background:var(--white)}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--gold);background:#FFFDF0}
+.up-ico{font-size:2.3rem;margin-bottom:.85rem}
+.up-text{font-size:.95rem;font-weight:500;color:var(--navy);margin-bottom:.35rem}
+.up-hint{font-size:.77rem;color:var(--tl)}
+.up-sel{font-size:.78rem;color:var(--green);margin-top:.5rem;font-weight:600;display:none}
+
+/* FORM */
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.76rem;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.42rem}
+.fc{width:100%;background:var(--white);border:1px solid #D4CCB4;border-radius:7px;padding:.65rem .85rem;font-family:'DM Sans',sans-serif;font-size:.87rem;color:var(--tp);outline:none;transition:border-color .2s}
+.fc:focus{border-color:var(--gold)}
+textarea.fc{resize:vertical}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* ANNOUNCEMENTS */
+.ann-card{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:9px;padding:1.1rem;margin-bottom:.65rem}
+.ann-ttl{font-weight:600;color:var(--navy);margin-bottom:.35rem;font-size:.9rem}
+.ann-body{font-size:.82rem;color:var(--tm);line-height:1.65}
+.ann-meta{font-size:.69rem;color:var(--tl);margin-top:.45rem;display:flex;align-items:center;justify-content:space-between}
+.ann-cls{font-size:.66rem;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+
+/* ENROLLMENT PANEL */
+.enroll-table{width:100%;border-collapse:collapse}
+.enroll-table th{background:var(--cream-d);font-size:.72rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;padding:.6rem .9rem;text-align:left;border-bottom:2px solid var(--border)}
+.enroll-table td{padding:.75rem .9rem;border-bottom:1px solid var(--border);font-size:.84rem;vertical-align:middle}
+.enroll-table tr:last-child td{border-bottom:none}
+.enroll-table tr:hover td{background:#FFFDF8}
+.status-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:700;padding:.25rem .65rem;border-radius:100px;text-transform:uppercase;letter-spacing:.06em}
+.st-pending{background:var(--amber-l);color:var(--amber)}
+.st-approved{background:var(--green-l);color:var(--green)}
+.st-rejected{background:var(--red-l);color:var(--red)}
+.enroll-acts{display:flex;gap:.4rem}
+
+/* STUDENT ENROLL MODAL */
+.enroll-list{display:flex;flex-direction:column;gap:.5rem;max-height:380px;overflow-y:auto}
+.en-item{background:var(--cream);border:1px solid var(--border);border-radius:9px;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;transition:all .14s}
+.en-item:hover{border-color:var(--gold)}
+.en-item.approved{border-color:var(--green);background:var(--green-l)}
+.en-item.pending{border-color:var(--amber);background:var(--amber-l)}
+.en-item.rejected{border-color:var(--red);background:var(--red-l)}
+.en-info-code{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.18rem}
+.en-info-name{font-size:.88rem;font-weight:500;color:var(--navy)}
+.en-info-sub{font-size:.72rem;color:var(--tm)}
+.en-btn{font-size:.75rem;font-weight:700;border:none;padding:.4rem .9rem;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.en-btn.join{background:var(--gold);color:var(--navy)}
+.en-btn.join:hover{background:var(--gold-l)}
+.en-btn.pending-lbl{background:var(--amber-l);color:var(--amber);cursor:default}
+.en-btn.approved-lbl{background:var(--green-l);color:var(--green);cursor:default}
+.en-btn.rejected-lbl{background:var(--red-l);color:var(--red);cursor:default}
+
+/* PENDING STUDENT COURSES */
+.pending-banner{background:var(--amber-l);border:1px solid #DBA830;border-radius:9px;padding:.85rem 1rem;display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;font-size:.84rem;color:var(--amber)}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,.72);z-index:200;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--white);border-radius:15px;padding:1.8rem;width:100%;max-width:480px;margin:1rem;max-height:90vh;overflow-y:auto}
+.modal.wide{max-width:680px}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy)}
+.modal-x{background:var(--cream);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--tm);transition:all .14s}
+.modal-x:hover{background:var(--red-l);color:var(--red)}
+
+/* CONFIRM MODAL */
+.confirm-modal{background:var(--white);border-radius:15px;padding:2rem;width:100%;max-width:400px;margin:1rem;text-align:center}
+.confirm-icon{font-size:2.5rem;margin-bottom:.9rem}
+.confirm-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:.5rem}
+.confirm-msg{font-size:.85rem;color:var(--tm);line-height:1.6;margin-bottom:1.5rem}
+.confirm-btns{display:flex;gap:.75rem;justify-content:center}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.8rem;right:1.8rem;background:var(--navy);color:#fff;padding:.85rem 1.4rem;border-radius:9px;font-size:.82rem;font-weight:500;border-left:4px solid var(--gold);z-index:300;transform:translateY(80px);opacity:0;transition:all .28s;max-width:340px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.err{border-left-color:var(--red)}
+.toast.ok{border-left-color:var(--green)}
+
+/* EMPTY */
+.empty{text-align:center;padding:3.5rem 2rem;color:var(--tl)}
+.empty-ico{font-size:2.6rem;margin-bottom:.85rem;opacity:.38}
+.empty h3{font-size:.9rem;color:var(--tm);margin-bottom:.4rem}
+.empty p{font-size:.8rem}
+
+/* SPINNER */
+.spinner{width:36px;height:36px;border:3px solid rgba(201,168,76,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;margin:3rem auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.profile-card{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:1.8rem;max-width:500px}
+
+@media(max-width:768px){.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0}.feat-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="pg-land" class="pg fx">
+  <nav class="l-nav">
+    <div class="logo"><div class="logo-box">◈</div> ClassVault</div>
+    <div style="display:flex;gap:.7rem">
+      <button class="btn-o" onclick="goto('role')">Sign In</button>
+      <button class="btn-p" onclick="goto('role')">Get Started</button>
+    </div>
+  </nav>
+  <div class="l-hero">
+    <div class="l-badge">✦ Premium Academic Portal</div>
+    <h1 class="l-h1">Where Knowledge<br><span>Gets Shared</span></h1>
+    <p class="l-sub">Faculty upload materials. Students request access. Everything organised and always available.</p>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="goto('role')">Enter Portal →</button>
+      <button class="btn-o" onclick="quickDemo()">Quick Demo</button>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">📂</div><h3>Organised Materials</h3><p>Syllabus, lessons, model QPs — categorised and searchable</p></div>
+      <div class="feat-card"><div class="feat-icon">✅</div><h3>Approval Workflow</h3><p>Students request enrollment; faculty approve or reject with one click</p></div>
+      <div class="feat-card"><div class="feat-icon">🔔</div><h3>Live Announcements</h3><p>Faculty post updates; enrolled students stay informed instantly</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE -->
+<div id="pg-role" class="pg fx" style="background:var(--navy);min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:2rem;position:relative">
+  <button class="btn-o" style="position:absolute;top:1.5rem;left:1.5rem;padding:.45rem 1rem;font-size:.8rem" onclick="goto('land')">← Back</button>
+  <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);margin-bottom:2.2rem">◈ ClassVault</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:#fff;text-align:center;margin-bottom:.5rem">Who are you?</h2>
+  <p style="color:rgba(255,255,255,.38);text-align:center;font-size:.88rem;margin-bottom:2.5rem">Choose your role to continue</p>
+  <div class="r-cards">
+    <div class="r-card" onclick="setRole('faculty')"><div class="r-icon">👨‍🏫</div><h3>Faculty</h3><p>Manage classrooms, upload materials, approve students</p></div>
+    <div class="r-card" onclick="setRole('student')"><div class="r-icon">🎓</div><h3>Student</h3><p>Request enrollment, access materials & stay updated</p></div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="pg-auth" class="pg fx">
+  <button class="btn-o" style="position:absolute;top:1.5rem;left:1.5rem;padding:.45rem 1rem;font-size:.8rem" onclick="goto('role')">← Back</button>
+  <div class="auth-card">
+    <div class="auth-logo">◈ ClassVault</div>
+    <div class="auth-badge" id="auth-badge">Faculty Portal</div>
+    <div id="auth-err" class="auth-err"></div>
+    <div id="auth-login">
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-sub">Sign in to your account</p>
+      <div class="field"><label>Email</label><input type="email" id="a-email" placeholder="you@university.edu" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="field"><label>Password</label><input type="password" id="a-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="auth-btn" onclick="doLogin()">Sign In →</button>
+      <p class="auth-hint">Demo: <span onclick="fillDemo()">use demo credentials</span></p>
+      <p class="auth-toggle">No account? <span onclick="toggleReg(true)">Register here</span></p>
+    </div>
+    <div id="auth-reg" style="display:none">
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Join ClassVault today</p>
+      <div class="field"><label>Full Name</label><input type="text" id="r-name" placeholder="Dr. / Mr. / Ms. …"></div>
+      <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="you@university.edu"></div>
+      <div class="field"><label>Password</label><input type="password" id="r-pass" placeholder="Choose a strong password"></div>
+      <div class="field"><label>Department</label><input type="text" id="r-dept" placeholder="e.g. Computer Science"></div>
+      <button class="auth-btn" onclick="doRegister()">Create Account →</button>
+      <p class="auth-toggle">Have an account? <span onclick="toggleReg(false)">Sign in</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FACULTY APP ═══════════ -->
+<div id="pg-faculty" class="pg">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sb-head"><div class="sb-logo">◈ ClassVault</div><div class="sb-pill">Faculty</div></div>
+    <div class="sb-user">
+      <div class="avatar av-gold" id="fac-av">DR</div>
+      <div style="flex:1;min-width:0"><div class="u-name" id="fac-name">Loading…</div><div class="u-email" id="fac-email"></div></div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Main</div>
+      <div class="nav-it act" data-sec="dashboard" onclick="fNav('dashboard',this)"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-it" data-sec="classrooms" onclick="fNav('classrooms',this)"><span class="nav-icon">📚</span> My Classrooms</div>
+      <div class="nav-it" data-sec="upload" onclick="fNav('upload',this)"><span class="nav-icon">⬆️</span> Upload Material</div>
+      <div class="nav-it" data-sec="announcements" onclick="fNav('announcements',this)"><span class="nav-icon">📢</span> Announcements</div>
+      <div class="nav-lbl" style="margin-top:.85rem">Account</div>
+      <div class="nav-it" data-sec="profile" onclick="fNav('profile',this)"><span class="nav-icon">⚙️</span> Profile</div>
+    </div>
+    <div class="sb-foot"><button class="logout-btn" onclick="logout()">Sign Out</button></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-title" id="f-tb-title">Dashboard</div>
+      <div class="tb-right">
+        <div class="search-box"><span>🔍</span><input type="text" placeholder="Search…"></div>
+        <button class="btn-sm gold" onclick="openModal('mo-cls')">+ New Class</button>
+      </div>
+    </div>
+
+    <!-- FACULTY DASHBOARD -->
+    <div class="content" id="f-sec-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="fs-cls">–</div><div class="stat-lbl">Classrooms</div><div class="stat-ico">📚</div></div>
+        <div class="stat-card"><div class="stat-num" id="fs-files">–</div><div class="stat-lbl">Files Uploaded</div><div class="stat-ico">📁</div></div>
+        <div class="stat-card"><div class="stat-num" id="fs-stu">–</div><div class="stat-lbl">Enrolled Students</div><div class="stat-ico">🎓</div></div>
+        <div class="stat-card amber"><div class="stat-num" id="fs-pend">–</div><div class="stat-lbl">Pending Requests</div><div class="stat-ico">⏳</div></div>
+        <div class="stat-card"><div class="stat-num" id="fs-ann">–</div><div class="stat-lbl">Announcements</div><div class="stat-ico">📢</div></div>
+      </div>
+      <div class="sec-hd"><div class="sec-title">My Classrooms</div></div>
+      <div class="cls-grid" id="f-cls-grid"></div>
+    </div>
+
+    <!-- FACULTY CLASSROOMS -->
+    <div class="content" id="f-sec-classrooms" style="display:none">
+      <div class="sec-hd"><div class="sec-title">All Classrooms</div><button class="btn-sm gold" onclick="openModal('mo-cls')">+ Create Classroom</button></div>
+      <div class="cls-grid" id="f-cls-grid2"></div>
+    </div>
+
+    <!-- FACULTY CLASSROOM DETAIL -->
+    <div id="f-sec-detail" style="display:none">
+      <div class="content">
+        <div class="det-hd">
+          <div class="crumb" onclick="fNav('classrooms',null)">← Back to Classrooms</div>
+          <div class="det-code" id="f-det-code"></div>
+          <div class="det-name" id="f-det-name"></div>
+          <div class="det-prof" id="f-det-prof"></div>
+          <div class="det-actions">
+            <button class="btn-sm" onclick="switchDetTab('f-tab-mats')">📄 Materials</button>
+            <button class="btn-sm" onclick="switchDetTab('f-tab-upload')">⬆️ Upload</button>
+            <button class="btn-sm" onclick="switchDetTab('f-tab-ann')">📢 Announcements</button>
+            <button class="btn-sm" onclick="switchDetTab('f-tab-students')" id="f-students-btn">👥 Students</button>
+            <button class="btn-sm red" onclick="confirmDeleteClass()">🗑️ Remove Course</button>
+          </div>
+        </div>
+
+        <!-- Materials tab -->
+        <div id="f-tab-mats">
+          <div class="sec-hd" style="margin-bottom:.85rem"><div class="sec-title" style="font-size:1rem">Uploaded Materials</div></div>
+          <div id="f-mats-list" class="mats-list"></div>
+        </div>
+
+        <!-- Upload tab -->
+        <div id="f-tab-upload" style="display:none">
+          <div class="upload-zone" id="f-dz" onclick="document.getElementById('f-file').click()"
+            ondragover="event.preventDefault();this.classList.add('drag-over')"
+            ondrop="handleDrop(event,'f')" ondragleave="this.classList.remove('drag-over')">
+            <div class="up-ico">☁️</div>
+            <div class="up-text">Drag & drop files here</div>
+            <div class="up-hint">PDF, PPT, DOC, ZIP, MP4 — up to 100 MB</div>
+            <div class="up-sel" id="f-sel-file"></div>
+            <input type="file" id="f-file" style="display:none" multiple onchange="onFileSelect(this,'f')">
+          </div>
+          <div class="two-col">
+            <div class="fg"><label>Category</label>
+              <select class="fc" id="f-cat"><option>Syllabus</option><option>Lessons</option><option>Projects</option><option>Model QPs</option><option>References</option><option>Textbooks</option><option>Videos</option><option>Other</option></select>
+            </div>
+            <div class="fg"><label>Display Name (optional)</label><input type="text" class="fc" id="f-disp" placeholder="Override filename…"></div>
+          </div>
+          <div class="fg"><label>Description</label><input type="text" class="fc" id="f-desc" placeholder="Brief description…"></div>
+          <button class="btn-sm gold" style="padding:.65rem 1.8rem;font-size:.88rem" onclick="doUpload()">Upload File →</button>
+        </div>
+
+        <!-- Announcements tab -->
+        <div id="f-tab-ann" style="display:none">
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:11px;padding:1.4rem;margin-bottom:1.3rem">
+            <div class="fg"><label>Title</label><input type="text" class="fc" id="ann-title" placeholder="e.g. Assignment 2 deadline extended"></div>
+            <div class="fg"><label>Message</label><textarea class="fc" id="ann-body" rows="3" placeholder="Write your announcement…"></textarea></div>
+            <button class="btn-sm gold" style="padding:.6rem 1.4rem" onclick="postAnn()">Post Announcement</button>
+          </div>
+          <div id="f-ann-list"></div>
+        </div>
+
+        <!-- Students/Enrollments tab -->
+        <div id="f-tab-students" style="display:none">
+          <div class="sec-hd" style="margin-bottom:1rem"><div class="sec-title" style="font-size:1rem">Enrollment Requests</div></div>
+          <div id="f-students-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD PAGE -->
+    <div class="content" id="f-sec-upload" style="display:none">
+      <div class="sec-hd"><div class="sec-title">Upload Material</div></div>
+      <div style="max-width:560px">
+        <div class="fg"><label>Select Classroom</label><select class="fc" id="g-cls-sel"></select></div>
+        <div class="upload-zone" id="g-dz" onclick="document.getElementById('g-file').click()"
+          ondragover="event.preventDefault();this.classList.add('drag-over')"
+          ondrop="handleDrop(event,'g')" ondragleave="this.classList.remove('drag-over')">
+          <div class="up-ico">📤</div><div class="up-text">Click or drag to upload</div>
+          <div class="up-hint">PDF, PPT, DOC, ZIP, MP4 — up to 100 MB</div>
+          <div class="up-sel" id="g-sel-file"></div>
+          <input type="file" id="g-file" style="display:none" multiple onchange="onFileSelect(this,'g')">
+        </div>
+        <div class="two-col">
+          <div class="fg"><label>Category</label><select class="fc" id="g-cat"><option>Syllabus</option><option>Lessons</option><option>Projects</option><option>Model QPs</option><option>References</option><option>Textbooks</option><option>Videos</option><option>Other</option></select></div>
+          <div class="fg"><label>Display Name (optional)</label><input type="text" class="fc" id="g-disp" placeholder="Override filename…"></div>
+        </div>
+        <div class="fg"><label>Description</label><input type="text" class="fc" id="g-desc" placeholder="Brief description…"></div>
+        <button class="btn-sm gold" style="padding:.65rem 2rem;font-size:.88rem" onclick="doUploadGlobal()">Upload File →</button>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS PAGE -->
+    <div class="content" id="f-sec-announcements" style="display:none">
+      <div class="sec-hd"><div class="sec-title">All Announcements</div></div>
+      <div id="f-all-ann"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="content" id="f-sec-profile" style="display:none">
+      <div class="profile-card">
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:1.3rem">Profile Settings</div>
+        <div class="fg"><label>Full Name</label><input type="text" class="fc" id="prof-name" oninput="updAv(this.value,'fac-av','fac-name')"></div>
+        <div class="fg"><label>Email</label><input type="text" class="fc" id="prof-email" readonly style="opacity:.55"></div>
+        <div class="fg"><label>Department</label><input type="text" class="fc" id="prof-dept"></div>
+        <button class="btn-sm gold" style="padding:.6rem 1.6rem" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ STUDENT APP ═══════════ -->
+<div id="pg-student" class="pg">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sb-head"><div class="sb-logo">◈ ClassVault</div><div class="sb-pill">Student</div></div>
+    <div class="sb-user">
+      <div class="avatar av-blue" id="stu-av">ST</div>
+      <div style="flex:1;min-width:0"><div class="u-name" id="stu-name">Loading…</div><div class="u-email" id="stu-email"></div></div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Main</div>
+      <div class="nav-it act" onclick="sNav('dashboard',this)"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-it" onclick="sNav('classrooms',this)"><span class="nav-icon">📚</span> My Courses</div>
+      <div class="nav-it" onclick="sNav('announcements',this)"><span class="nav-icon">🔔</span> Updates <span class="badge" id="s-ann-badge" style="display:none">!</span></div>
+      <div class="nav-it" onclick="sNav('downloads',this)"><span class="nav-icon">⬇️</span> Downloads</div>
+      <div class="nav-lbl" style="margin-top:.85rem">Courses</div>
+      <div class="nav-it" onclick="openEnroll()"><span class="nav-icon">➕</span> Browse & Join</div>
+    </div>
+    <div class="sb-foot"><button class="logout-btn" onclick="logout()">Sign Out</button></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-title" id="s-tb-title">Dashboard</div>
+      <div class="tb-right">
+        <div class="search-box"><span>🔍</span><input type="text" placeholder="Search materials…"></div>
+        <button class="btn-sm" onclick="openEnroll()">+ Join Course</button>
+      </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div class="content" id="s-sec-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="ss-cls">–</div><div class="stat-lbl">Enrolled Courses</div><div class="stat-ico">📚</div></div>
+        <div class="stat-card amber"><div class="stat-num" id="ss-pend">–</div><div class="stat-lbl">Pending Requests</div><div class="stat-ico">⏳</div></div>
+        <div class="stat-card"><div class="stat-num" id="ss-files">–</div><div class="stat-lbl">Available Files</div><div class="stat-ico">📁</div></div>
+        <div class="stat-card"><div class="stat-num" id="ss-dl">–</div><div class="stat-lbl">Downloads</div><div class="stat-ico">⬇️</div></div>
+      </div>
+      <div id="s-pending-banner" style="display:none" class="pending-banner">⏳ You have pending enrollment requests awaiting faculty approval.</div>
+      <div class="sec-hd"><div class="sec-title">My Courses</div><button class="btn-sm" onclick="openEnroll()">+ Join Course</button></div>
+      <div class="cls-grid" id="s-cls-grid"></div>
+    </div>
+
+    <!-- STUDENT CLASSROOMS -->
+    <div class="content" id="s-sec-classrooms" style="display:none">
+      <div class="sec-hd"><div class="sec-title">My Courses</div><button class="btn-sm" onclick="openEnroll()">+ Join Course</button></div>
+      <div class="cls-grid" id="s-cls-grid2"></div>
+    </div>
+
+    <!-- STUDENT DETAIL -->
+    <div id="s-sec-detail" style="display:none">
+      <div class="content">
+        <div class="det-hd">
+          <div class="crumb" onclick="sNav('classrooms',null)">← Back to Courses</div>
+          <div class="det-code" id="s-det-code"></div>
+          <div class="det-name" id="s-det-name"></div>
+          <div class="det-prof" id="s-det-prof"></div>
+        </div>
+        <div class="tab-bar" id="s-tabs"></div>
+        <div id="s-mats-container"></div>
+      </div>
+    </div>
+
+    <!-- STUDENT ANNOUNCEMENTS -->
+    <div class="content" id="s-sec-announcements" style="display:none">
+      <div class="sec-hd"><div class="sec-title">Course Updates</div></div>
+      <div id="s-ann-page"></div>
+    </div>
+
+    <!-- STUDENT DOWNLOADS -->
+    <div class="content" id="s-sec-downloads" style="display:none">
+      <div class="sec-hd"><div class="sec-title">Download History</div></div>
+      <div id="s-dl-list"><div class="empty"><div class="empty-ico">⬇️</div><h3>No downloads yet</h3><p>Files you download will appear here</p></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+<!-- Create Classroom -->
+<div class="overlay" id="mo-cls">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Create Classroom</div><button class="modal-x" onclick="closeModal('mo-cls')">✕</button></div>
+    <div class="fg"><label>Course Code</label><input type="text" class="fc" id="nc-code" placeholder="e.g. CS401"></div>
+    <div class="fg"><label>Course Name</label><input type="text" class="fc" id="nc-name" placeholder="e.g. Machine Learning Fundamentals"></div>
+    <div class="fg"><label>Semester</label><select class="fc" id="nc-sem"><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select></div>
+    <div class="fg"><label>Section</label><input type="text" class="fc" id="nc-sec" placeholder="e.g. A, B, ALL"></div>
+    <button class="btn-sm gold" style="width:100%;padding:.7rem;font-size:.88rem;margin-top:.3rem" onclick="createClass()">Create Classroom →</button>
+  </div>
+</div>
+
+<!-- Confirm Delete Classroom -->
+<div class="overlay" id="mo-confirm-del">
+  <div class="confirm-modal">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Remove This Course?</div>
+    <div class="confirm-msg" id="confirm-msg">This will permanently delete the classroom, all uploaded materials, announcements, and enrollment records. This action cannot be undone.</div>
+    <div class="confirm-btns">
+      <button class="btn-sm" onclick="closeModal('mo-confirm-del')">Cancel</button>
+      <button class="btn-sm red" onclick="doDeleteClass()">Yes, Remove Course</button>
+    </div>
+  </div>
+</div>
+
+<!-- Student Browse & Enroll -->
+<div class="overlay" id="mo-enroll">
+  <div class="modal wide">
+    <div class="modal-hd"><div class="modal-title">Browse & Join Courses</div><button class="modal-x" onclick="closeModal('mo-enroll')">✕</button></div>
+    <p style="font-size:.82rem;color:var(--tm);margin-bottom:1rem">Select a course to request enrollment. Faculty will review and approve your request.</p>
+    <div class="enroll-list" id="enroll-list"><div class="spinner"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+let token = localStorage.getItem('cv_token') || null;
+let currentUser = JSON.parse(localStorage.getItem('cv_user') || 'null');
+let currentRole = 'student';
+let selectedCls = null;
+let selectedFiles = {};
+let allClassrooms = [];
+
+const BANNERS = [
+  {bg:'#1A3F6B',e:'🖥️'},{bg:'#1A6B3F',e:'🧪'},{bg:'#5B1A8C',e:'📡'},
+  {bg:'#8C3D1A',e:'⚛️'},{bg:'#1A5C6B',e:'🔬'},{bg:'#6B1A4D',e:'📐'},
+];
+const FILE_ICO = {pdf:'📄',ppt:'📊',doc:'📝',zip:'🗜️',vid:'🎬'};
+const CAT_ICO  = {Syllabus:'📋',Lessons:'📖',Projects:'🛠️','Model QPs':'📝',References:'🔗',Textbooks:'📕',Videos:'🎬',Other:'📂'};
+
+// ════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════
+async function api(method, path, body, isForm=false) {
+  const opts = {method, headers:{'Authorization':`Bearer ${token||''}`}};
+  if (body && !isForm) { opts.headers['Content-Type']='application/json'; opts.body=JSON.stringify(body); }
+  if (isForm) opts.body = body;
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+function goto(id) {
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on','fx'));
+  const el = document.getElementById('pg-'+id);
+  el.classList.add(['land','role','auth'].includes(id)?'fx':'on');
+}
+
+function toast(msg, type='') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>el.classList.remove('show'), 3200);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+
+function initials(name) {
+  if (!name) return '??';
+  return name.trim().split(/\s+/).filter(Boolean).slice(-2).map(w=>w[0]).join('').toUpperCase();
+}
+
+function updAv(val, avId, nameId) {
+  const av = document.getElementById(avId);
+  if (av) av.textContent = initials(val);
+  if (nameId) { const n=document.getElementById(nameId); if(n) n.textContent=val; }
+}
+
+function $s(id,v) { const el=document.getElementById(id); if(el) el.textContent=v; }
+function $d(id,v) { const el=document.getElementById(id); if(el) el.style.display=v; }
+
+function clsCard(cls, role) {
+  const b = BANNERS[cls.banner % BANNERS.length];
+  const fn = role==='faculty' ? `fOpenCls(${cls.id})` : `sOpenCls(${cls.id})`;
+  const del = role==='faculty' ? `<button class="cls-act-btn del" onclick="event.stopPropagation();confirmDeleteClassId(${cls.id})" title="Remove course">🗑️</button>` : '';
+  const pend = cls.pendingCount > 0 ? `<span class="meta-tag pending">⏳ ${cls.pendingCount} pending</span>` : '';
+  return `<div class="cls-card" onclick="${fn}">
+    <div class="cls-actions">${del}</div>
+    <div class="cls-banner" style="background:${b.bg}">${b.e}</div>
+    <div class="cls-body">
+      <div class="cls-code" style="color:${b.bg}">${cls.code}</div>
+      <div class="cls-name">${cls.name}</div>
+      <div class="cls-prof">${cls.prof||'Unknown'}</div>
+      <div class="cls-meta">
+        <span class="meta-tag">${cls.sem}</span>
+        <span class="meta-tag">Sec ${cls.section}</span>
+        <span class="meta-tag">${cls.materialCount||0} files</span>
+        <span class="meta-tag">${cls.studentCount||0} students</span>
+        ${pend}
+      </div>
+    </div>
+  </div>`;
+}
+
+function matItem(m, role) {
+  const ico = FILE_ICO[m.filetype]||'📄';
+  const acts = role==='faculty'
+    ? `<button class="ico-btn danger" onclick="deleteMat(${m.id})" title="Delete">🗑️</button>`
+    : `<button class="ico-btn" onclick="dlFile(${m.id},'${esc(m.displayName)}')" title="Download">⬇️</button>
+       <a class="ico-btn" href="/api/materials/${m.id}/download" target="_blank" title="Open">👁️</a>`;
+  return `<div class="mat-item" id="mat-${m.id}">
+    <div class="f-ico f-${m.filetype}">${ico}</div>
+    <div class="mat-info">
+      <div class="mat-name">${m.displayName}</div>
+      <div class="mat-meta"><span>📁 ${m.category}</span><span>📅 ${m.date}</span><span>📦 ${m.size}</span></div>
+      ${m.description?`<div class="mat-desc">${m.description}</div>`:''}
+    </div>
+    <div class="mat-acts">${acts}</div>
+  </div>`;
+}
+
+function annCard(a, showCls=false) {
+  const delBtn = currentUser?.role==='faculty'
+    ? `<button class="ico-btn danger" onclick="deleteAnn(${a.id})" style="width:26px;height:26px;font-size:.8rem">🗑️</button>` : '';
+  return `<div class="ann-card">
+    ${showCls?`<div class="ann-cls">${a.classCode||''}</div>`:''}
+    <div class="ann-ttl">${a.title}</div>
+    <div class="ann-body">${a.body}</div>
+    <div class="ann-meta"><span>By ${a.author} · ${a.date}</span>${delBtn}</div>
+  </div>`;
+}
+
+function esc(s) { return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+function spinner() { return '<div class="spinner"></div>'; }
+
+function switchDetTab(id) {
+  ['f-tab-mats','f-tab-upload','f-tab-ann','f-tab-students'].forEach(t=>{
+    const el = document.getElementById(t);
+    if (el) el.style.display = t===id ? 'block' : 'none';
+  });
+  if (id==='f-tab-students') loadEnrollments(selectedCls);
+}
+
+// ════════════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════════════
+function setRole(role) {
+  currentRole = role;
+  $s('auth-badge', role==='faculty' ? 'Faculty Portal' : 'Student Portal');
+  goto('auth');
+}
+function toggleReg(show) {
+  $d('auth-login', show?'none':'block');
+  $d('auth-reg', show?'block':'none');
+}
+function showErr(msg) { const e=document.getElementById('auth-err'); e.textContent=msg; e.style.display='block'; }
+function hideErr() { $d('auth-err','none'); }
+function fillDemo() {
+  document.getElementById('a-email').value = currentRole==='faculty' ? 'faculty@university.edu' : 'student@university.edu';
+  document.getElementById('a-pass').value  = currentRole==='faculty' ? 'faculty123' : 'student123';
+}
+
+async function doLogin() {
+  hideErr();
+  const email = document.getElementById('a-email').value.trim();
+  const pass  = document.getElementById('a-pass').value;
+  if (!email||!pass) return showErr('Please enter email and password');
+  try {
+    const d = await api('POST','/api/auth/login',{email,password:pass});
+    token=d.token; currentUser=d.user;
+    localStorage.setItem('cv_token',token);
+    localStorage.setItem('cv_user',JSON.stringify(currentUser));
+    enterApp();
+  } catch(e) { showErr(e.message); }
+}
+
+async function doRegister() {
+  hideErr();
+  const name=document.getElementById('r-name').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const pass=document.getElementById('r-pass').value;
+  const dept=document.getElementById('r-dept').value.trim();
+  if (!name||!email||!pass) return showErr('Please fill all fields');
+  try {
+    const d = await api('POST','/api/auth/register',{name,email,password:pass,role:currentRole,dept});
+    token=d.token; currentUser=d.user;
+    localStorage.setItem('cv_token',token);
+    localStorage.setItem('cv_user',JSON.stringify(currentUser));
+    enterApp();
+  } catch(e) { showErr(e.message); }
+}
+
+function enterApp() {
+  if (currentUser.role==='faculty') { goto('faculty'); initFaculty(); }
+  else { goto('student'); initStudent(); }
+}
+
+function logout() {
+  api('POST','/api/auth/logout').catch(()=>{});
+  token=null; currentUser=null;
+  localStorage.removeItem('cv_token'); localStorage.removeItem('cv_user');
+  goto('land');
+}
+
+function quickDemo() {
+  currentRole='student';
+  document.getElementById('a-email').value='student@university.edu';
+  document.getElementById('a-pass').value='student123';
+  goto('auth'); doLogin();
+}
+
+if (token && currentUser) {
+  setTimeout(()=>{ enterApp(); }, 100);
+}
+
+// ════════════════════════════════════════════
+//  FACULTY
+// ════════════════════════════════════════════
+function initFaculty() {
+  $s('fac-name',currentUser.name); $s('fac-email',currentUser.email);
+  document.getElementById('fac-av').textContent = initials(currentUser.name);
+  document.getElementById('prof-name').value  = currentUser.name;
+  document.getElementById('prof-email').value = currentUser.email;
+  document.getElementById('prof-dept').value  = currentUser.dept||'';
+  fNav('dashboard', document.querySelector('#pg-faculty .nav-it[data-sec="dashboard"]'));
+}
+
+function fNav(sec, el) {
+  document.querySelectorAll('#pg-faculty .nav-it').forEach(n=>n.classList.remove('act'));
+  if(el) el.classList.add('act');
+  ['dashboard','classrooms','upload','announcements','profile','detail'].forEach(s=>{
+    const e=document.getElementById('f-sec-'+s); if(e) e.style.display='none';
+  });
+  const titles={dashboard:'Dashboard',classrooms:'My Classrooms',upload:'Upload Material',announcements:'Announcements',profile:'Profile'};
+  $s('f-tb-title', titles[sec]||sec);
+  if(sec==='dashboard')     { loadFStats(); loadFClsGrid('f-cls-grid'); $d('f-sec-dashboard','block'); }
+  else if(sec==='classrooms'){ loadFClsGrid('f-cls-grid2'); $d('f-sec-classrooms','block'); }
+  else if(sec==='upload')    { loadFClsSelect(); $d('f-sec-upload','block'); }
+  else if(sec==='announcements'){ loadAllAnn(); $d('f-sec-announcements','block'); }
+  else if(sec==='profile')   { $d('f-sec-profile','block'); }
+}
+
+async function loadFStats() {
+  try {
+    const s = await api('GET','/api/stats');
+    $s('fs-cls',s.classes); $s('fs-files',s.files);
+    $s('fs-stu',s.students); $s('fs-ann',s.announcements);
+    $s('fs-pend',s.pending||0);
+  } catch(e){}
+}
+
+async function loadFClsGrid(gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = spinner();
+  try {
+    const cls = await api('GET','/api/my/classrooms');
+    allClassrooms = cls;
+    grid.innerHTML = cls.length ? cls.map(c=>clsCard(c,'faculty')).join('')
+      : '<div class="empty"><div class="empty-ico">📚</div><h3>No classrooms yet</h3><p>Create your first classroom above</p></div>';
+  } catch(e) { grid.innerHTML='<div class="empty"><h3>Error loading</h3></div>'; }
+}
+
+async function loadFClsSelect() {
+  try {
+    const cls = await api('GET','/api/my/classrooms');
+    document.getElementById('g-cls-sel').innerHTML = cls.map(c=>`<option value="${c.id}">${c.code} – ${c.name}</option>`).join('');
+  } catch(e){}
+}
+
+async function fOpenCls(id) {
+  selectedCls = id;
+  const cls = allClassrooms.find(c=>c.id===id) || await api('GET',`/api/classrooms/${id}`);
+  $s('f-det-code',cls.code);
+  $s('f-det-name',cls.name);
+  $s('f-det-prof',`${cls.prof} · ${cls.sem} · Section ${cls.section}`);
+  ['dashboard','classrooms','upload','announcements','profile'].forEach(s=>{const e=document.getElementById('f-sec-'+s);if(e)e.style.display='none';});
+  $d('f-sec-detail','block');
+  document.querySelectorAll('#pg-faculty .nav-it').forEach(n=>n.classList.remove('act'));
+  $s('f-tb-title',cls.code);
+  switchDetTab('f-tab-mats');
+  loadFMats(id);
+  loadFAnn(id);
+}
+
+async function loadFMats(id) {
+  const el = document.getElementById('f-mats-list');
+  el.innerHTML = spinner();
+  try {
+    const mats = await api('GET',`/api/classrooms/${id}/materials`);
+    el.innerHTML = mats.length ? mats.map(m=>matItem(m,'faculty')).join('')
+      : '<div class="empty"><div class="empty-ico">📭</div><h3>No materials yet</h3><p>Upload files using the Upload tab above</p></div>';
+  } catch(e) { el.innerHTML='<div class="empty"><h3>Error</h3></div>'; }
+}
+
+async function loadFAnn(id) {
+  const el = document.getElementById('f-ann-list');
+  el.innerHTML = spinner();
+  try {
+    const anns = await api('GET',`/api/classrooms/${id}/announcements`);
+    el.innerHTML = anns.length ? anns.map(a=>annCard(a)).join('')
+      : '<div class="empty"><div class="empty-ico">📢</div><h3>No announcements yet</h3></div>';
+  } catch(e) { el.innerHTML=''; }
+}
+
+async function loadAllAnn() {
+  const el = document.getElementById('f-all-ann');
+  el.innerHTML = spinner();
+  try {
+    const cls = await api('GET','/api/my/classrooms');
+    let html = '';
+    for (const c of cls) {
+      const anns = await api('GET',`/api/classrooms/${c.id}/announcements`);
+      anns.forEach(a=>{ a.classCode=c.code; html+=annCard(a,true); });
+    }
+    el.innerHTML = html || '<div class="empty"><div class="empty-ico">📢</div><h3>No announcements yet</h3></div>';
+  } catch(e) { el.innerHTML=''; }
+}
+
+// ── ENROLLMENT MANAGEMENT ─────────────────────────────────────────────────────
+async function loadEnrollments(cid) {
+  const el = document.getElementById('f-students-content');
+  el.innerHTML = spinner();
+  try {
+    const rows = await api('GET',`/api/classrooms/${cid}/enrollments`);
+    if (!rows.length) {
+      el.innerHTML='<div class="empty"><div class="empty-ico">👥</div><h3>No enrollment requests yet</h3><p>Students can request to join this course</p></div>';
+      return;
+    }
+    const pending  = rows.filter(r=>r.status==='pending');
+    const approved = rows.filter(r=>r.status==='approved');
+    const rejected = rows.filter(r=>r.status==='rejected');
+    let html = '';
+    if (pending.length) {
+      html += `<div style="font-size:.78rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">⏳ Pending (${pending.length})</div>`;
+      html += renderEnrollTable(pending, true);
+    }
+    if (approved.length) {
+      html += `<div style="font-size:.78rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin:1.2rem 0 .5rem;">✅ Approved (${approved.length})</div>`;
+      html += renderEnrollTable(approved, false);
+    }
+    if (rejected.length) {
+      html += `<div style="font-size:.78rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin:1.2rem 0 .5rem;">❌ Rejected (${rejected.length})</div>`;
+      html += renderEnrollTable(rejected, false);
+    }
+    el.innerHTML = html;
+  } catch(e) { el.innerHTML='<div class="empty"><h3>Error loading enrollments</h3></div>'; }
+}
+
+function renderEnrollTable(rows, showActions) {
+  return `<div style="background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1rem">
+    <table class="enroll-table">
+      <thead><tr>
+        <th>Student</th><th>Department</th><th>Requested</th><th>Status</th>
+        ${showActions ? '<th>Actions</th>' : '<th>Reviewed</th>'}
+      </tr></thead>
+      <tbody>
+        ${rows.map(r=>`<tr>
+          <td>
+            <div style="font-weight:600;color:var(--navy)">${r.student.name}</div>
+            <div style="font-size:.72rem;color:var(--tl)">${r.student.email}</div>
+          </td>
+          <td>${r.student.dept||'—'}</td>
+          <td>${r.requested}</td>
+          <td><span class="status-pill st-${r.status}">${r.status}</span></td>
+          <td>
+            ${showActions
+              ? `<div class="enroll-acts">
+                  <button class="btn-sm green" style="padding:.35rem .85rem;font-size:.75rem" onclick="reviewEnroll(${r.id},'approve')">✓ Approve</button>
+                  <button class="btn-sm red"   style="padding:.35rem .85rem;font-size:.75rem" onclick="reviewEnroll(${r.id},'reject')">✕ Reject</button>
+                </div>`
+              : `<span style="font-size:.78rem;color:var(--tl)">${r.reviewed||'—'}</span>
+                 ${r.status==='approved'?`<button class="btn-sm red" style="padding:.3rem .7rem;font-size:.72rem;margin-top:.3rem" onclick="removeStudent(${r.id})">Remove</button>`:''}`
+            }
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+async function reviewEnroll(eid, action) {
+  try {
+    await api('PUT',`/api/enrollments/${eid}/${action}`);
+    toast(action==='approve' ? '✅ Student approved!' : '❌ Request rejected', action==='approve'?'ok':'err');
+    loadEnrollments(selectedCls);
+    loadFStats();
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+async function removeStudent(eid) {
+  if (!confirm('Remove this student from the course?')) return;
+  try {
+    await api('DELETE',`/api/enrollments/${eid}`);
+    toast('Student removed');
+    loadEnrollments(selectedCls);
+    loadFStats();
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+// ── CLASSROOM DELETE ───────────────────────────────────────────────────────────
+let pendingDeleteId = null;
+
+function confirmDeleteClass() {
+  pendingDeleteId = selectedCls;
+  const cls = allClassrooms.find(c=>c.id===selectedCls);
+  $s('confirm-msg',`This will permanently delete "${cls?.name||'this course'}", all materials, announcements and enrollments. This cannot be undone.`);
+  openModal('mo-confirm-del');
+}
+
+function confirmDeleteClassId(id) {
+  pendingDeleteId = id;
+  const cls = allClassrooms.find(c=>c.id===id);
+  $s('confirm-msg',`This will permanently delete "${cls?.name||'this course'}", all materials, announcements and enrollments. This cannot be undone.`);
+  openModal('mo-confirm-del');
+}
+
+async function doDeleteClass() {
+  closeModal('mo-confirm-del');
+  try {
+    await api('DELETE',`/api/classrooms/${pendingDeleteId}`);
+    toast('Course removed','ok');
+    fNav('classrooms', document.querySelector('#pg-faculty .nav-it[data-sec="classrooms"]'));
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+// ── UPLOAD ─────────────────────────────────────────────────────────────────────
+function onFileSelect(input, key) {
+  selectedFiles[key] = input.files;
+  const el = document.getElementById(key+'-sel-file');
+  if (input.files.length) { el.textContent=`✓ ${input.files[0].name} selected`; el.style.display='block'; }
+}
+
+function handleDrop(e, key) {
+  e.preventDefault();
+  document.getElementById(key+'-dz').classList.remove('drag-over');
+  selectedFiles[key] = e.dataTransfer.files;
+  const el = document.getElementById(key+'-sel-file');
+  if (e.dataTransfer.files.length) { el.textContent=`✓ ${e.dataTransfer.files[0].name} selected`; el.style.display='block'; }
+}
+
+async function doUpload() {
+  const files = selectedFiles['f'];
+  if (!files?.length) return toast('Please select a file first','err');
+  const fd = new FormData();
+  fd.append('file', files[0]);
+  fd.append('category', document.getElementById('f-cat').value);
+  fd.append('displayName', document.getElementById('f-disp').value.trim()||files[0].name);
+  fd.append('description', document.getElementById('f-desc').value.trim());
+  try {
+    await api('POST',`/api/classrooms/${selectedCls}/materials`,fd,true);
+    toast('✓ File uploaded!','ok');
+    document.getElementById('f-disp').value=''; document.getElementById('f-desc').value='';
+    document.getElementById('f-sel-file').style.display='none'; selectedFiles['f']=null;
+    loadFMats(selectedCls);
+  } catch(e) { toast('Upload failed: '+e.message,'err'); }
+}
+
+async function doUploadGlobal() {
+  const files = selectedFiles['g'];
+  if (!files?.length) return toast('Please select a file first','err');
+  const cid = parseInt(document.getElementById('g-cls-sel').value);
+  const fd = new FormData();
+  fd.append('file', files[0]);
+  fd.append('category', document.getElementById('g-cat').value);
+  fd.append('displayName', document.getElementById('g-disp').value.trim()||files[0].name);
+  fd.append('description', document.getElementById('g-desc').value.trim());
+  try {
+    await api('POST',`/api/classrooms/${cid}/materials`,fd,true);
+    toast('✓ File uploaded!','ok');
+    document.getElementById('g-disp').value=''; document.getElementById('g-desc').value='';
+    document.getElementById('g-sel-file').style.display='none'; selectedFiles['g']=null;
+  } catch(e) { toast('Upload failed: '+e.message,'err'); }
+}
+
+async function deleteMat(id) {
+  if (!confirm('Delete this material?')) return;
+  try { await api('DELETE',`/api/materials/${id}`); toast('Material deleted'); loadFMats(selectedCls); }
+  catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+async function postAnn() {
+  const title=document.getElementById('ann-title').value.trim();
+  const body=document.getElementById('ann-body').value.trim();
+  if (!title||!body) return toast('Please fill in title and message','err');
+  try {
+    await api('POST',`/api/classrooms/${selectedCls}/announcements`,{title,body});
+    document.getElementById('ann-title').value=''; document.getElementById('ann-body').value='';
+    toast('Announcement posted!','ok'); loadFAnn(selectedCls);
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+async function deleteAnn(id) {
+  if (!confirm('Delete this announcement?')) return;
+  try {
+    await api('DELETE',`/api/announcements/${id}`);
+    toast('Deleted');
+    if (selectedCls) loadFAnn(selectedCls); else loadAllAnn();
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+async function createClass() {
+  const code = document.getElementById('nc-code').value.trim().toUpperCase();
+  const name = document.getElementById('nc-name').value.trim();
+  const sem  = document.getElementById('nc-sem').value;
+  const sec  = document.getElementById('nc-sec').value.trim()||'ALL';
+  if (!code||!name) return toast('Course code and name required','err');
+  try {
+    await api('POST','/api/classrooms',{code,name,sem,section:sec});
+    closeModal('mo-cls');
+    document.getElementById('nc-code').value=''; document.getElementById('nc-name').value=''; document.getElementById('nc-sec').value='';
+    toast('✓ Classroom created!','ok');
+    fNav('classrooms', document.querySelector('#pg-faculty .nav-it[data-sec="classrooms"]'));
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+async function saveProfile() {
+  const name=document.getElementById('prof-name').value.trim();
+  const dept=document.getElementById('prof-dept').value.trim();
+  try {
+    await api('PUT','/api/me',{name,dept});
+    currentUser.name=name; currentUser.dept=dept;
+    localStorage.setItem('cv_user',JSON.stringify(currentUser));
+    $s('fac-name',name);
+    document.getElementById('fac-av').textContent=initials(name);
+    toast('Profile updated!','ok');
+  } catch(e) { toast('Failed: '+e.message,'err'); }
+}
+
+// ════════════════════════════════════════════
+//  STUDENT
+// ════════════════════════════════════════════
+function initStudent() {
+  $s('stu-name',currentUser.name); $s('stu-email',currentUser.email);
+  document.getElementById('stu-av').textContent = initials(currentUser.name);
+  sNav('dashboard', document.querySelector('#pg-student .nav-it'));
+}
+
+function sNav(sec, el) {
+  document.querySelectorAll('#pg-student .nav-it').forEach(n=>n.classList.remove('act'));
+  if(el) el.classList.add('act');
+  ['dashboard','classrooms','announcements','downloads','detail'].forEach(s=>{
+    const e=document.getElementById('s-sec-'+s); if(e) e.style.display='none';
+  });
+  const titles={dashboard:'Dashboard',classrooms:'My Courses',announcements:'Updates',downloads:'Downloads'};
+  $s('s-tb-title', titles[sec]||sec);
+  if(sec==='dashboard')     { loadSStats(); loadSClsGrid('s-cls-grid'); $d('s-sec-dashboard','block'); }
+  else if(sec==='classrooms'){ loadSClsGrid('s-cls-grid2'); $d('s-sec-classrooms','block'); }
+  else if(sec==='announcements'){ loadSAnn(); $d('s-sec-announcements','block'); $d('s-ann-badge','none'); }
+  else if(sec==='downloads') { loadDlHistory(); $d('s-sec-downloads','block'); }
+}
+
+async function loadSStats() {
+  try {
+    const s = await api('GET','/api/stats');
+    $s('ss-cls',s.classes); $s('ss-pend',s.pending||0);
+    $s('ss-files',s.files); $s('ss-dl',s.downloads);
+    if(s.pending>0) { $d('s-pending-banner','flex'); $s('s-ann-badge',s.pending); $d('s-ann-badge','inline'); }
+    else { $d('s-pending-banner','none'); }
+  } catch(e){}
+}
+
+async function loadSClsGrid(gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = spinner();
+  try {
+    const cls = await api('GET','/api/my/classrooms');
+    allClassrooms = cls;
+    grid.innerHTML = cls.length ? cls.map(c=>clsCard(c,'student')).join('')
+      : '<div class="empty"><div class="empty-ico">📚</div><h3>No courses yet</h3><p>Click "+ Join Course" to browse available courses</p></div>';
+  } catch(e) { grid.innerHTML='<div class="empty"><h3>Error loading</h3></div>'; }
+}
+
+async function sOpenCls(id) {
+  selectedCls = id;
+  const cls = allClassrooms.find(c=>c.id===id) || await api('GET',`/api/classrooms/${id}`);
+  $s('s-det-code',cls.code);
+  $s('s-det-name',cls.name);
+  $s('s-det-prof',`${cls.prof} · ${cls.sem} · Section ${cls.section}`);
+  ['dashboard','classrooms','announcements','downloads'].forEach(s=>{const e=document.getElementById('s-sec-'+s);if(e)e.style.display='none';});
+  $d('s-sec-detail','block');
+  document.querySelectorAll('#pg-student .nav-it').forEach(n=>n.classList.remove('act'));
+  $s('s-tb-title',cls.code);
+  const mats = await api('GET',`/api/classrooms/${id}/materials`);
+  const cats = [...new Set(mats.map(m=>m.category))];
+  const tabBar = document.getElementById('s-tabs');
+  tabBar.innerHTML = cats.map((c,i)=>`<div class="tab ${i===0?'act':''}" onclick="sFilterCat(this,'${c}',${JSON.stringify(mats).replace(/</g,'&lt;')})">${CAT_ICO[c]||'📁'} ${c}</div>`).join('');
+  renderSMats(mats, cats[0]);
+}
+
+function sFilterCat(el, cat, mats) {
+  el.closest('.tab-bar').querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));
+  el.classList.add('act');
+  renderSMats(typeof mats==='string'?JSON.parse(mats):mats, cat);
+}
+
+function renderSMats(mats, cat) {
+  const filtered = cat ? mats.filter(m=>m.category===cat) : mats;
+  document.getElementById('s-mats-container').innerHTML = filtered.length
+    ? `<div class="mats-list">${filtered.map(m=>matItem(m,'student')).join('')}</div>`
+    : '<div class="empty"><div class="empty-ico">📭</div><h3>No files in this category</h3></div>';
+}
+
+async function dlFile(id, name) {
+  toast(`⬇️ Downloading "${name}"…`);
+  const a=document.createElement('a'); a.href=`/api/materials/${id}/download`; a.download=name; a.click();
+  setTimeout(()=>loadSStats(),1000);
+  const list=document.getElementById('s-dl-list');
+  if(list.querySelector('.empty')) list.innerHTML='';
+  const item=document.createElement('div'); item.className='mat-item';
+  item.innerHTML=`<div class="f-ico f-pdf">📄</div><div class="mat-info"><div class="mat-name">${name}</div><div class="mat-meta"><span>📅 ${new Date().toISOString().split('T')[0]}</span></div></div>`;
+  list.prepend(item);
+}
+
+async function loadSAnn() {
+  const el=document.getElementById('s-ann-page');
+  el.innerHTML=spinner();
+  try {
+    const cls=await api('GET','/api/my/classrooms');
+    let html='';
+    for(const c of cls){
+      const anns=await api('GET',`/api/classrooms/${c.id}/announcements`);
+      anns.forEach(a=>{a.classCode=c.code;html+=annCard(a,true);});
+    }
+    el.innerHTML=html||'<div class="empty"><div class="empty-ico">🔔</div><h3>No updates yet</h3></div>';
+  } catch(e){el.innerHTML='';}
+}
+
+async function loadDlHistory() {
+  try {
+    const dls=await api('GET','/api/my/downloads');
+    const list=document.getElementById('s-dl-list');
+    if(!dls.length){list.innerHTML='<div class="empty"><div class="empty-ico">⬇️</div><h3>No downloads yet</h3></div>';return;}
+    list.innerHTML=`<div class="mats-list">${dls.map(d=>`<div class="mat-item"><div class="f-ico f-${d.filetype}">${FILE_ICO[d.filetype]||'📄'}</div><div class="mat-info"><div class="mat-name">${d.name}</div><div class="mat-meta"><span>📁 ${d.category}</span><span>🏫 ${d.classCode}</span><span>📅 ${d.date}</span></div></div></div>`).join('')}</div>`;
+  } catch(e){}
+}
+
+// ── STUDENT ENROLLMENT REQUEST ─────────────────────────────────────────────────
+async function openEnroll() {
+  openModal('mo-enroll');
+  const el=document.getElementById('enroll-list');
+  el.innerHTML=spinner();
+  try {
+    const [all, mine] = await Promise.all([
+      api('GET','/api/classrooms'),
+      api('GET','/api/my/classrooms'),
+    ]);
+    // Get my pending enrollments too
+    let myEnrollStatuses = {};
+    // mine only has approved; fetch all via GET /api/classrooms + check status
+    // We'll just track what we know: approved from mine, then handle pending in UI
+    const approvedIds = new Set(mine.map(c=>c.id));
+
+    // We need to know pending requests too — check localStorage or re-request
+    // Simple approach: fetch stats to know pending count, and rely on server response
+    el.innerHTML = all.map(c=>{
+      const b = BANNERS[c.banner%BANNERS.length];
+      const isApproved = approvedIds.has(c.id);
+      // We tag status based on what we know
+      let statusCls='', statusLabel='', canJoin=false;
+      if (isApproved) { statusCls='approved'; statusLabel='✓ Enrolled'; }
+      else { statusCls=''; statusLabel='Request to Join'; canJoin=true; }
+
+      return `<div class="en-item ${statusCls}" id="en-item-${c.id}">
+        <div>
+          <div class="en-info-code" style="color:${b.bg}">${c.code}</div>
+          <div class="en-info-name">${c.name}</div>
+          <div class="en-info-sub">${c.prof} · ${c.sem} · Sec ${c.section} · ${c.materialCount} files</div>
+        </div>
+        <button class="en-btn ${isApproved?'approved-lbl':'join'}" id="en-btn-${c.id}"
+          onclick="${canJoin?`requestEnroll(${c.id})`:''}">${statusLabel}</button>
+      </div>`;
+    }).join('');
+
+    // Now check pending separately via stats
+    checkPendingEnrollments(all, approvedIds);
+  } catch(e){el.innerHTML='<div class="empty"><h3>Error loading courses</h3></div>';}
+}
+
+async function checkPendingEnrollments(all, approvedIds) {
+  // Try to figure out pending by attempting to enroll (it returns status if already exists)
+  // Better: use a dedicated endpoint — we'll do a quick trick by trying stats
+  // Actually we stored pending in stats.pending count, not which ones
+  // Let's try each non-approved by attempting a "dry" enroll — no, that creates requests
+  // Best: just mark them visually after they request
+}
+
+async function requestEnroll(cid) {
+  const btn = document.getElementById(`en-btn-${cid}`);
+  const item = document.getElementById(`en-item-${cid}`);
+  if (!btn||!item) return;
+  btn.textContent='Sending…'; btn.disabled=true;
+  try {
+    const res = await api('POST',`/api/classrooms/${cid}/enroll`);
+    if (res.already) {
+      const st = res.status;
+      item.className='en-item '+st;
+      btn.className='en-btn '+st+'-lbl';
+      btn.textContent = st==='approved'?'✓ Enrolled':st==='pending'?'⏳ Pending…':'✕ Rejected';
+    } else {
+      item.className='en-item pending';
+      btn.className='en-btn pending-lbl';
+      btn.textContent='⏳ Pending…';
+      toast('Request sent! Awaiting faculty approval.','ok');
+    }
+    btn.disabled=false;
+    loadSStats();
+  } catch(e) { btn.textContent='Request to Join'; btn.disabled=false; toast('Failed: '+e.message,'err'); }
+}
+</script>
+</body>
+</html>
